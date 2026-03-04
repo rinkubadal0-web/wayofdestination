@@ -1,0 +1,55 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-2);
+}
+
+.warningBox {
+  display: flex;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  background-color: color-mix(in srgb, var(--error) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  border-radius: var(--radius);
+  align-items: flex-start;
+}
+
+.warningIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--error);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warningText {
+  font-size: 0.875rem;
+  color: var(--foreground);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.currentBalance {
+  font-family: var(--font-family-monospace);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--error);
+  font-weight: 500;
+}

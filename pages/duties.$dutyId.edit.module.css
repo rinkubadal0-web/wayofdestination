@@ -1,0 +1,199 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.topBar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-4);
+}
+
+.header {
+  margin-bottom: var(--spacing-6);
+}
+
+.backButton {
+  margin-bottom: var(--spacing-2);
+  padding-left: 0;
+  color: var(--muted-foreground);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.formCard {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+}
+
+.subTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-2);
+}
+
+.row {
+  display: flex;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+.flex1 {
+  flex: 1;
+  min-width: 200px;
+}
+
+.flex2 {
+  flex: 2;
+  min-width: 300px;
+}
+
+.locationGroup {
+  background-color: var(--surface);
+  padding: var(--spacing-4);
+  border-radius: var(--radius);
+}
+
+.dateButton {
+  width: 100%;
+  justify-content: space-between;
+  font-weight: normal;
+}
+
+.mutedText {
+  color: var(--muted-foreground);
+}
+
+.calendarIcon {
+  margin-left: auto;
+  height: 1rem;
+  width: 1rem;
+  opacity: 0.5;
+}
+
+.calendarPopover {
+  width: auto;
+  padding: 0;
+}
+
+.commissionBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: var(--spacing-2);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  margin-top: var(--spacing-2); /* Align with inputs visually */
+}
+
+.commissionLabel {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.commissionValue {
+  font-family: var(--font-family-monospace);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.negative {
+  color: var(--error);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-4);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--border);
+}
+
+.addStopButton {
+  margin-top: var(--spacing-2);
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-12);
+  text-align: center;
+  background-color: var(--card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  max-width: 600px;
+  margin: var(--spacing-8) auto;
+}
+
+.errorTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--error);
+  margin-bottom: var(--spacing-4);
+}
+
+.errorMessage {
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-6);
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    gap: var(--spacing-0);
+  }
+  
+  .flex1, .flex2 {
+    width: 100%;
+    min-width: 0;
+  }
+}

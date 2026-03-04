@@ -1,0 +1,63 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-family-monospace);
+  font-size: 0.9375rem;
+  color: var(--foreground);
+}
+
+.container svg {
+  color: var(--primary);
+}
+
+.label {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.amount {
+  font-weight: 700;
+  color: var(--success);
+}
+
+.warning {
+  border-color: var(--warning);
+  background-color: color-mix(in srgb, var(--warning) 10%, var(--surface));
+}
+
+.warning .amount {
+  color: var(--warning);
+}
+
+.warningIcon {
+  color: var(--warning);
+}
+
+.warningText {
+  font-size: 0.75rem;
+  color: var(--warning);
+}
+
+.error {
+  border-color: var(--error);
+  background-color: color-mix(in srgb, var(--error) 10%, var(--surface));
+}
+
+.error span {
+  color: var(--error);
+}
+
+.container .mutedIcon {
+  color: var(--muted-foreground);
+}
+
+.skeleton {
+  height: 2rem;
+  width: 180px;
+  border-radius: var(--radius);
+}

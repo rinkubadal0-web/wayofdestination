@@ -1,0 +1,29 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-6) 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+}
+
+.backButton {
+  color: var(--muted-foreground);
+  padding-left: 0;
+  margin-left: calc(var(--spacing-3) * -1); /* Offset button padding to align perfectly */
+}
+
+.backButton:hover {
+  color: var(--primary);
+}

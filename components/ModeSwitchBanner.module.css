@@ -1,0 +1,48 @@
+.banner {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-1);
+  gap: var(--spacing-1);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-5);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-family: var(--font-family-base);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.option:hover {
+  color: var(--foreground);
+  background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.option:focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+.active {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.active:hover {
+  background-color: color-mix(in srgb, var(--primary), black 10%);
+  color: var(--primary-foreground);
+}

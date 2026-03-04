@@ -1,0 +1,148 @@
+@import url(https://fonts.googleapis.com/css2?family=Rajdhani:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Chivo+Mono:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+:root {
+  /* Content layers */
+  --z-content-low: 10; /* Minor elevated content */
+  --z-content: 20; /* Standard elevated content */
+  --z-content-high: 30; /* Important content that needs prominence */
+
+  /* Navigation layers */
+  --z-nav-low: 100; /* Secondary navigation components */
+  --z-nav: 200; /* Primary navigation bars */
+  --z-nav-sticky: 300; /* Sticky navigation elements */
+
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-13: 3.25rem;
+  --spacing-14: 3.5rem;
+  --spacing-15: 3.75rem;
+  --spacing-16: 4rem;
+  --spacing-17: 4.25rem;
+  --spacing-18: 4.5rem;
+  --spacing-19: 4.75rem;
+  --spacing-20: 5rem;
+}
+
+:root {
+  /* 
+     This design is DARK MODE ONLY to suit the driver/night-time use case.
+     The root variables define the dark theme directly.
+  */
+
+  /* Deep, matte industrial background - slightly blue-tinted charcoal */
+  --background: hsl(220 14% 8%); 
+  --foreground: hsl(220 10% 90%);
+
+  /* Surfaces are slightly lighter, resembling matte plastic or metal panels */
+  --surface: hsl(220 12% 14%);
+  --surface-foreground: hsl(220 10% 95%);
+
+  /* Sidebar/Navigation areas */
+  --sidebar: hsl(220 14% 6%);
+  --sidebar-foreground: hsl(220 10% 80%);
+
+  /* Cards represent the "Duty Tickets" */
+  --card: hsl(220 12% 18%);
+  --card-foreground: hsl(220 10% 95%);
+
+  /* Popups/Modals */
+  --popup: hsl(220 12% 20%);
+  --popup-foreground: hsl(220 10% 100%);
+
+  /* Primary: "Terminal Green" - Used for Profit, Accept, and Confirm */
+  --primary: hsl(145 65% 55%);
+  --primary-foreground: hsl(145 90% 5%);
+
+  /* Secondary: "Safety Orange" - Used for Bidding, Alerts, and Negotiations */
+  --secondary: hsl(28 90% 55%);
+  --secondary-foreground: hsl(28 90% 10%);
+
+  /* Accent: "Electric Blue" - Used for Route/Navigation elements */
+  --accent: hsl(195 85% 60%);
+  --accent-foreground: hsl(195 90% 10%);
+
+  /* Muted: For labels and secondary info */
+  --muted: hsl(220 10% 25%);
+  --muted-foreground: hsl(220 5% 60%);
+
+  /* Functional Colors */
+  --success: hsl(145 65% 55%); /* Same as primary for consistency */
+  --success-foreground: hsl(145 90% 5%);
+  
+  --error: hsl(0 75% 60%);
+  --error-foreground: hsl(0 100% 95%);
+  
+  --warning: hsl(45 90% 60%);
+  --warning-foreground: hsl(45 90% 10%);
+  
+  --info: hsl(210 80% 65%);
+  --info-foreground: hsl(210 90% 10%);
+  --info-hover: hsl(210 80% 75%);
+  --info-active: hsl(210 80% 55%);
+
+  /* Borders are subtle but sharp */
+  --border: hsl(220 10% 28%);
+
+  /* Font Families */
+  /* Rajdhani for a squared, technical, HUD-like heading style */
+  --font-family-heading: 'Rajdhani', sans-serif;
+  /* Barlow for clean, legible UI text */
+  --font-family-base: 'Barlow', sans-serif;
+  /* Chivo Mono for all prices, times, and distances - crucial for this app */
+  --font-family-monospace: 'Chivo Mono', monospace;
+  --font-family-cursive: 'Nothing You Could Do', cursive; /* Rarely used, maybe for signatures */
+
+  /* Border Radius - Very tight, industrial feel */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px; 
+
+  /* Shadows - Minimal, mostly used for depth in modals */
+  --shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.5);
+  --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.5), 0 2px 4px -1px hsl(0 0% 0% / 0.3);
+  --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.6), 0 4px 6px -2px hsl(0 0% 0% / 0.4);
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+
+  /* Animation - Snappy and mechanical */
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 250ms;
+  --animation-duration-slow: 400ms;
+
+  /* Chart colors for earnings analytics */
+  --chart-color-1: hsl(145 65% 55%); /* Green */
+  --chart-color-2: hsl(195 85% 60%); /* Blue */
+  --chart-color-3: hsl(28 90% 55%);  /* Orange */
+  --chart-color-4: hsl(280 60% 65%); /* Purple */
+  --chart-color-5: hsl(340 70% 60%); /* Pink */
+}
+
+.dark {
+  /* 
+     Since the root is already dark mode by default (as per design decision),
+     this block remains empty or can be used for overrides if a "Midnight" 
+     vs "Dark Grey" mode is introduced later.
+  */
+}

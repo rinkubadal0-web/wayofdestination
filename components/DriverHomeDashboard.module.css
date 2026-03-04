@@ -1,0 +1,230 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background);
+  padding-bottom: 100px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav-sticky);
+}
+
+.headerLeft, .headerRight {
+  display: flex;
+  align-items: center;
+  min-width: 40px;
+}
+
+.appName {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.viewToggle {
+  display: flex;
+  padding: var(--spacing-2) var(--spacing-4);
+  gap: var(--spacing-2);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.viewTab {
+  flex: 1;
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.viewTab.active {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+  color: var(--primary);
+}
+
+.filtersSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeToggleContainer {
+  display: flex;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+}
+
+.typeButton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  color: var(--muted-foreground);
+  gap: var(--spacing-2);
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.typeButton.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-md);
+}
+
+.typeText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.typeLabel {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.typeSub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.rangeFilterWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding-bottom: var(--spacing-2);
+}
+
+.rangeLabel {
+  padding: 0 var(--spacing-4);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rangeScroll {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--spacing-2);
+  padding: 0 var(--spacing-4) var(--spacing-2);
+  scrollbar-width: none;
+}
+
+.rangeScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.rangeButton {
+  white-space: nowrap;
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.rangeButton.active {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.locationNotice {
+  padding: 0 var(--spacing-4);
+  font-size: 0.75rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-height: 20px;
+}
+
+.errorText {
+  color: var(--error);
+}
+
+.searchContainer {
+  padding: 0 var(--spacing-4) var(--spacing-4);
+  position: relative;
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--primary);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+}
+
+.clearSearch {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1);
+}
+
+.fab {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-nav-low);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-full);
+  padding: 0 var(--spacing-6);
+  height: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}

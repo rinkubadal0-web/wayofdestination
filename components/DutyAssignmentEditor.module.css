@@ -1,0 +1,149 @@
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-5);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.assignmentDisplay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.assignmentItem {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: flex-start;
+}
+
+.assignmentIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.assignmentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.assignmentLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.assignmentValue {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.typeBadge {
+  display: inline-block;
+  font-size: 0.65rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  margin-left: var(--spacing-2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.formLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.formLabel svg {
+  color: var(--primary);
+}
+
+.driverTypeToggle {
+  display: flex;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--spacing-1);
+  margin-bottom: var(--spacing-2);
+}
+
+.driverTypeBtn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: 0.875rem;
+  padding: var(--spacing-2);
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+  font-family: inherit;
+}
+
+.driverTypeBtn:hover {
+  color: var(--foreground);
+}
+
+.driverTypeBtnActive {
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow);
+  font-weight: 500;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+  padding-top: var(--spacing-2);
+  border-top: 1px solid var(--border);
+}

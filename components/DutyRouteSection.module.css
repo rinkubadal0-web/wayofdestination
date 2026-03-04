@@ -1,0 +1,137 @@
+@layer base {
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .sectionTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .locationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-2);
+  }
+
+  .subTitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0;
+  }
+
+  .mapButton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--accent);
+    font-family: var(--font-family-base);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity var(--animation-duration-fast) ease;
+  }
+
+  .mapButton:hover {
+    opacity: 0.8;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+  }
+
+  .flex1 {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .flex2 {
+    flex: 2;
+    min-width: 300px;
+  }
+
+  .locationGroup {
+    background-color: var(--surface);
+    padding: var(--spacing-4);
+    border-radius: var(--radius);
+  }
+
+  .distanceStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-family: var(--font-family-monospace);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  .distanceSuccess {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  }
+
+  .distanceError {
+    color: var(--error);
+    border-color: color-mix(in srgb, var(--error) 30%, transparent);
+    background-color: color-mix(in srgb, var(--error) 8%, var(--surface));
+  }
+
+  .distanceValue {
+    font-weight: 600;
+  }
+
+  .separator {
+    color: var(--border);
+    margin: 0 var(--spacing-1);
+  }
+
+  .spinnerIcon {
+    animation: spin 1s linear infinite;
+  }
+
+  .addStopButton {
+    margin-top: var(--spacing-2);
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      flex-direction: column;
+    }
+
+    .flex1,
+    .flex2 {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}

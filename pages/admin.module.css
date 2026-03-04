@@ -1,0 +1,232 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: var(--spacing-6) 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.welcomeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--font-family-base);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.adminName {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.statCard {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  transition: border-color var(--animation-duration-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard:hover {
+  border-color: var(--primary);
+}
+
+.statCard.hasPending {
+  border-color: var(--warning);
+  background: linear-gradient(to bottom right, var(--card), color-mix(in srgb, var(--warning) 5%, transparent));
+}
+
+.statCard.hasPending .statIcon {
+  color: var(--warning);
+}
+
+.statCard.hasPending .statValue {
+  color: var(--warning);
+}
+
+.statHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statLabel {
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.statIcon {
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.statValue {
+  font-family: var(--font-family-monospace);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1;
+  margin: var(--spacing-2) 0;
+}
+
+.currency {
+  color: var(--accent);
+}
+
+.statusOk {
+  color: var(--success);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+.statFooter {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* Skeletons */
+.valueSkeleton {
+  width: 60px;
+  height: 2.5rem;
+  margin: var(--spacing-2) 0;
+}
+
+.textSkeleton {
+  width: 120px;
+  height: 1rem;
+}
+
+/* Actions Section */
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.actionCard {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-5);
+  text-decoration: none;
+  transition: all var(--animation-duration-fast);
+}
+
+.actionCard:hover {
+  background-color: var(--card);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.actionIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  border-radius: var(--radius-md);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.actionContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.actionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.actionDesc {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.actionArrow {
+  color: var(--muted-foreground);
+  transition: transform var(--animation-duration-fast);
+}
+
+.actionCard:hover .actionArrow {
+  color: var(--primary);
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .logoutButton {
+    align-self: flex-start;
+  }
+}

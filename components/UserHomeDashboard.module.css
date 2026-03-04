@@ -1,0 +1,526 @@
+/* Container & Layout */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* Mobile app feel constraints */
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--background);
+  position: relative;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  /* Padding to ensure content isn't hidden behind fixed nav */
+  padding-bottom: 80px; 
+}
+
+.wrongModeMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: var(--muted-foreground);
+  text-align: center;
+  padding: var(--spacing-4);
+}
+
+/* Bottom Navigation */
+.bottomNav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: var(--spacing-3) 0;
+  /* Safe area for newer iPhones */
+  padding-bottom: calc(var(--spacing-3) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-nav-sticky);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  font-family: var(--font-family-base);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--animation-duration-fast) ease;
+}
+
+.navItem:hover {
+  color: var(--foreground);
+}
+
+.navItem.active {
+  color: var(--primary);
+}
+
+/* =========================================
+   Ride Tab Styles
+   ========================================= */
+
+.rideTab {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Map Area */
+.mapArea {
+  position: relative;
+  height: 45vh;
+  min-height: 280px;
+  background-color: var(--sidebar); /* Dark base for map */
+  overflow: hidden;
+}
+
+.mapGrid {
+  position: absolute;
+  inset: 0;
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-position: center center;
+  opacity: 0.5;
+}
+
+.mapOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 10%, var(--background) 90%);
+  pointer-events: none;
+}
+
+/* Pulsing Dot */
+.pulseDotContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.pulseDot {
+  width: 16px;
+  height: 16px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.pulseRing {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Map Floating Header */
+.mapHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-content-high);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-4);
+}
+
+.mapHeaderAvatarBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: opacity var(--animation-duration-fast) ease;
+}
+
+.mapHeaderAvatarBtn:hover {
+  opacity: 0.85;
+}
+
+.mapAvatarSize {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+.mapHeaderRight {
+  display: flex;
+  align-items: center;
+}
+
+/* Map Controls */
+.mapControls {
+  position: absolute;
+  bottom: var(--spacing-4);
+  right: var(--spacing-4);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  z-index: 10;
+}
+
+
+
+.gpsButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: background-color var(--animation-duration-fast) ease;
+}
+
+.gpsButton:active {
+  background-color: var(--surface);
+}
+
+.mapLoadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.3);
+  color: var(--white);
+  gap: var(--spacing-2);
+  z-index: 5;
+}
+
+.mapSpinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Green Banner */
+.greenBanner {
+  /* Hardcoded lime green to match InDrive feel specifically as requested, overriding dark mode strictness slightly for this specific banner */
+  background-color: #C6F135; 
+  color: #052e16; /* Dark green/black text for contrast */
+  padding: var(--spacing-3) var(--spacing-4);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 8px rgba(198, 241, 53, 0.2);
+}
+
+/* Main Content Area */
+.mainContent {
+  padding: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+/* Service Categories Grid */
+.serviceCategoriesSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-1);
+}
+
+.serviceCategoriesRow {
+  display: flex;
+  gap: var(--spacing-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: var(--spacing-1);
+}
+
+.serviceCategoriesRow::-webkit-scrollbar {
+  display: none;
+}
+
+.serviceCategoryCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-2) var(--spacing-4);
+  text-decoration: none;
+  transition: all var(--animation-duration-fast) ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.serviceCategoryCard:active {
+  transform: scale(0.96);
+  background-color: var(--muted);
+}
+
+.categoryIconWrapper {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.categoryName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Skeleton for Categories */
+.categorySkeleton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-2);
+  background-color: var(--surface);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-2) var(--spacing-4);
+  flex-shrink: 0;
+}
+
+.skeletonIcon {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+}
+
+.skeletonText {
+  width: 60px;
+  height: 12px;
+}
+
+/* Search Bar */
+.searchSection {
+  display: flex;
+}
+
+.searchBar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-4) var(--spacing-5);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform var(--animation-duration-fast) ease, border-color var(--animation-duration-fast) ease;
+}
+
+.searchBar:active {
+  transform: scale(0.98);
+}
+
+.searchBar:hover {
+  border-color: var(--accent);
+}
+
+.searchIcon {
+  color: var(--muted-foreground);
+}
+
+.searchText {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* Action Cards */
+.actionCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-4);
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-4);
+  height: 120px;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform var(--animation-duration-fast) ease, box-shadow var(--animation-duration-fast) ease;
+}
+
+.actionCard:active {
+  transform: scale(0.98);
+}
+
+.actionCard:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.actionCardTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--card-foreground);
+}
+
+.actionCardGraphic {
+  align-self: flex-end;
+  opacity: 0.8;
+}
+
+.primaryGraphic {
+  color: var(--primary);
+}
+
+.secondaryGraphic {
+  color: var(--accent);
+}
+
+
+/* =========================================
+   Orders Tab Styles
+   ========================================= */
+
+.ordersTab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ordersHeader {
+  padding: var(--spacing-5) var(--spacing-4) var(--spacing-4);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav-low);
+}
+
+.ordersTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: var(--spacing-4);
+}
+
+.statusTabs {
+  display: flex;
+  gap: var(--spacing-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.statusTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.statusTab {
+  padding: var(--spacing-2) var(--spacing-4);
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.statusTabActive {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ordersList {
+  padding: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.skeletonCard {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-4);
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+}

@@ -1,0 +1,69 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  margin: 0 var(--spacing-4) var(--spacing-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.loading {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.loadingText {
+  font-size: 0.875rem;
+}
+
+.locked {
+  background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+}
+
+.active {
+  background-color: color-mix(in srgb, var(--success) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.warningIcon {
+  color: var(--warning);
+}
+
+.successIcon {
+  color: var(--success);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--font-family-base);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.description {
+  font-size: 0.75rem;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.subscribeButton {
+  flex-shrink: 0;
+}

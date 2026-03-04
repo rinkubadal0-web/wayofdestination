@@ -1,0 +1,320 @@
+.sheetContent {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.header {
+  padding: var(--spacing-4) var(--spacing-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.brandIcon {
+  color: var(--primary);
+}
+
+.brandTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-4) var(--spacing-6);
+}
+
+/* Driver Mode Profile */
+.profileSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) 0;
+  cursor: pointer;
+  transition: opacity var(--animation-duration-fast) ease;
+}
+
+.profileSection:hover {
+  opacity: 0.8;
+}
+
+.avatar {
+  width: 3rem;
+  height: 3rem;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.profileName {
+  font-weight: 600;
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+.profileRole {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* User Mode Profile Styling */
+.userModeProfileSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) 0;
+  cursor: pointer;
+  transition: opacity var(--animation-duration-fast) ease;
+}
+
+.userModeProfileSection:hover {
+  opacity: 0.8;
+}
+
+.userModeAvatar {
+  width: 4rem;
+  height: 4rem;
+  border-width: 3px;
+}
+
+.userModeProfileInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--spacing-1);
+}
+
+.userModeNameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.userModeName {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.chevronIcon {
+  color: var(--muted-foreground);
+}
+
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.starIcon {
+  color: #fbbf24;
+}
+
+/* Common */
+.separator {
+  margin: var(--spacing-4) 0;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+/* Driver Mode Menu Items */
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  width: 100%;
+  padding: var(--spacing-3);
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.menuItem:hover {
+  background-color: var(--surface);
+  color: var(--primary);
+}
+
+.menuItem.active {
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.menuItem svg {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  transition: color var(--animation-duration-fast) ease;
+}
+
+.menuItem:hover svg,
+.menuItem.active svg {
+  color: var(--primary);
+}
+
+/* Wallet menu item - non-interactive display row */
+.walletMenuItem {
+  cursor: default;
+  flex-wrap: wrap;
+  row-gap: var(--spacing-2);
+}
+
+.walletMenuItem:hover {
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.walletMenuItem:hover svg {
+  color: var(--muted-foreground);
+}
+
+.walletBalanceInline {
+  margin-left: auto;
+}
+
+.inlineWalletDisplay {
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: 0.875rem;
+}
+
+/* Passenger mode button (in driver menu) */
+.passengerModeBtnContainer {
+  margin-top: var(--spacing-6);
+  padding: 0 var(--spacing-2);
+}
+
+.passengerModeBtn {
+  width: 100%;
+  background-color: #C6F135;
+  color: #052e16;
+  font-family: var(--font-family-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--animation-duration-fast) ease, box-shadow var(--animation-duration-fast) ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(198, 241, 53, 0.2);
+}
+
+.passengerModeBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(198, 241, 53, 0.3);
+}
+
+.passengerModeBtn:active {
+  transform: translateY(0);
+}
+
+/* User Mode Menu Styling */
+.userMenuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  width: 100%;
+  padding: var(--spacing-4) var(--spacing-2);
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-family-base);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: left;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.userMenuItem:hover {
+  opacity: 0.8;
+}
+
+.userMenuItem.active {
+  font-weight: 600;
+}
+
+.userMenuIcon {
+  color: var(--muted-foreground);
+}
+
+/* Driver mode button (in user menu) */
+.driverModeBtnContainer {
+  margin-top: var(--spacing-6);
+  padding: 0 var(--spacing-2);
+}
+
+.inDriveDriverModeBtn {
+  width: 100%;
+  background-color: #C6F135;
+  color: #052e16;
+  font-family: var(--font-family-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--animation-duration-fast) ease, box-shadow var(--animation-duration-fast) ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(198, 241, 53, 0.2);
+}
+
+.inDriveDriverModeBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(198, 241, 53, 0.3);
+}
+
+.inDriveDriverModeBtn:active {
+  transform: translateY(0);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: var(--spacing-6);
+}
+
+.logoutButton {
+  width: 100%;
+  justify-content: center;
+}

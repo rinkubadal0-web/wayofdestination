@@ -1,0 +1,68 @@
+@layer base {
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .sectionTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .row {
+    display: flex;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+  }
+
+  .flex1 {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .commissionBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: var(--spacing-2);
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+    margin-top: var(--spacing-2);
+  }
+
+  .commissionLabel {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+  }
+
+  .commissionValue {
+    font-family: var(--font-family-monospace);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .negative {
+    color: var(--error);
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      flex-direction: column;
+    }
+
+    .flex1 {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}

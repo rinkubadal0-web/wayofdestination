@@ -1,0 +1,58 @@
+{
+  "name": "REACH CAB",
+  "short_name": "Reach",
+  "description": "REACH CAB - The Way of Destination. Book rides, bid on duties, and connect with drivers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "scope": "/",
+  "categories": [
+    "transportation",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "https://placehold.co/512x512/000000/FFFFFF.png?text=RC&font=roboto",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://placehold.co/512x512/000000/FFFFFF.png?text=RC&font=roboto",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Post Duty",
+      "short_name": "Post Duty",
+      "description": "Post a new taxi duty",
+      "url": "/duties/new",
+      "icons": [
+        {
+          "src": "https://placehold.co/192x192/000000/FFFFFF.png?text=Post&font=roboto",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "My Profile",
+      "short_name": "Profile",
+      "description": "View and edit your profile",
+      "url": "/profile",
+      "icons": [
+        {
+          "src": "https://placehold.co/192x192/000000/FFFFFF.png?text=Me&font=roboto",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

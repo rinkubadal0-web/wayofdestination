@@ -1,0 +1,60 @@
+.stopsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+}
+
+.stopItem {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-3);
+}
+
+.stopHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2);
+}
+
+.stopNumber {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.removeButton {
+  color: var(--error);
+}
+
+.stopFields {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+.cityField {
+  flex: 1;
+  min-width: 150px;
+}
+
+.addressField {
+  flex: 2;
+  min-width: 250px;
+}
+
+@media (max-width: 640px) {
+  .stopFields {
+    flex-direction: column;
+  }
+
+  .cityField,
+  .addressField {
+    width: 100%;
+    min-width: 0;
+  }
+}

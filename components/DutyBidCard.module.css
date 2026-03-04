@@ -1,0 +1,238 @@
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--spacing-4);
+  transition: border-color var(--animation-duration-fast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.cardAccepted {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 5%, var(--card));
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+}
+
+.userInfo {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: center;
+}
+
+.userInfoSimple {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.avatar {
+  border: 2px solid var(--border);
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-weight: 600;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+}
+
+.userPhoneLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.userPhoneLink:hover {
+  text-decoration: underline;
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 2px;
+}
+
+.starIcon {
+  color: var(--warning);
+}
+
+.statusBadge {
+  font-size: 0.7rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.vehicleInfo {
+  background-color: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-3);
+}
+
+.vehicleInfoLayout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.vehicleDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  flex: 1;
+}
+
+.vehicleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.vehicleText {
+  color: var(--foreground);
+}
+
+.plateNumber {
+  font-family: var(--font-family-monospace);
+  background-color: var(--background);
+  padding: 0 var(--spacing-1);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.tinyBadge {
+  font-size: 0.65rem;
+  padding: 0 var(--spacing-1);
+  height: 1.125rem;
+}
+
+.carPhotoThumbnailWrapper {
+  flex-shrink: 0;
+  display: block;
+}
+
+.carPhotoThumbnail {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: block;
+  transition: opacity var(--animation-duration-fast);
+}
+
+.carPhotoThumbnail:hover {
+  opacity: 0.8;
+}
+
+.financialContainer {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--spacing-2);
+  border-top: 1px solid var(--border);
+  gap: var(--spacing-2);
+}
+
+.financials {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.financialItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.financialLabel {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.financialValue {
+  font-family: var(--font-family-monospace);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.allInclusiveBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1);
+  background-color: color-mix(in srgb, var(--success) 10%, transparent);
+  color: var(--success);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.contactSection {
+  background-color: var(--background);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contactPhone {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  font-family: var(--font-family-monospace);
+}
+
+.contactPhone:hover {
+  text-decoration: underline;
+}
+
+.actionButton {
+  width: 100%;
+}
+
+.iconSmall {
+  color: var(--muted-foreground);
+}
+
+.iconTiny {
+  width: 12px;
+  height: 12px;
+}

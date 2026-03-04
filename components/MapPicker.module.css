@@ -1,0 +1,110 @@
+@layer components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn var(--animation-duration-normal) ease;
+  }
+
+  .mapContainer {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Subtle background before map loads */
+    background-color: var(--surface);
+  }
+
+  .centerPin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Translate -100% on Y to make the tip of the pin perfectly center aligned */
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 10;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8)) drop-shadow(0 2px 4px rgba(239, 68, 68, 0.5));
+    transition: transform var(--animation-duration-normal) ease, filter var(--animation-duration-normal) ease;
+    will-change: transform;
+  }
+
+  .centerPinDragging {
+    /* Lift the pin up ~10px when dragging for visual feedback */
+    transform: translate(-50%, calc(-100% - 10px));
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.9)) drop-shadow(0 4px 8px rgba(239, 68, 68, 0.7));
+  }
+
+  .topBar {
+    position: absolute;
+    top: var(--spacing-4);
+    left: var(--spacing-4);
+    z-index: 10;
+  }
+
+  .bottomCard {
+    position: absolute;
+    bottom: var(--spacing-6);
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - var(--spacing-8));
+    max-width: 480px;
+    background-color: var(--popup);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    z-index: 10;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  .addressContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .addressLabel {
+    font-family: var(--font-family-heading);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .addressText {
+    font-family: var(--font-family-base);
+    font-size: 1rem;
+    color: var(--popup-foreground);
+    line-height: 1.4;
+    min-height: 2.8rem; /* Enough height for two lines to prevent layout shift */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .loadingWrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    font-family: var(--font-family-base);
+    min-height: 2.8rem;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

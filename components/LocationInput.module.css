@@ -1,0 +1,162 @@
+@layer base {
+  .container {
+    position: relative;
+    width: 100%;
+    font-family: var(--font-family-base);
+  }
+
+  .input {
+    width: 100%;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + var(--spacing-2));
+    left: 0;
+    right: 0;
+    background-color: var(--popup);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: var(--z-overlay);
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    /* Custom scrollbar for dark theme */
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+
+  .dropdown::-webkit-scrollbar {
+    width: 6px;
+  }
+  .dropdown::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dropdown::-webkit-scrollbar-thumb {
+    background-color: var(--muted);
+    border-radius: var(--radius-full);
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: var(--spacing-1) 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .listItem {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) var(--spacing-4);
+    cursor: pointer;
+    transition: background-color var(--animation-duration-fast) ease;
+  }
+
+  .listItem:hover {
+    background-color: var(--muted);
+  }
+
+  .iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    margin-top: 2px; /* Align icon slightly with the first line of text */
+  }
+
+  .listItem:hover .iconContainer {
+    color: var(--accent);
+  }
+
+  .textDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .city {
+    color: var(--popup-foreground);
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .address {
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .messageState {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-6) var(--spacing-4);
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .spinner {
+    animation: spin 1s linear infinite;
+    color: var(--accent);
+  }
+
+  .errorText {
+    color: var(--error);
+  }
+
+  .emptyText {
+    color: var(--muted-foreground);
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .chooseOnMapButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-4);
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    color: var(--popup-foreground);
+    font-family: var(--font-family-base);
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    transition: background-color var(--animation-duration-fast) ease;
+  }
+
+  .chooseOnMapButton:first-child {
+    border-top: none;
+  }
+
+  .chooseOnMapButton:hover {
+    background-color: var(--muted);
+  }
+
+  .chooseOnMapIcon {
+    color: var(--primary);
+  }
+}

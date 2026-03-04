@@ -1,0 +1,214 @@
+.row {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--animation-duration-fast);
+  overflow: hidden;
+}
+
+.row:hover {
+  border-color: var(--primary);
+}
+
+.row.inactive {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 0.5fr 0.5fr 0.5fr;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
+.colName {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.iconBadge {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.nameWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.technicalName {
+  font-family: var(--font-family-monospace);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.displayName {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.compactInput {
+  height: 2rem;
+  font-size: 0.875rem;
+  padding: 0 var(--spacing-2);
+}
+
+.sortBadge {
+  font-family: var(--font-family-monospace);
+}
+
+.colAction {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actionGroup {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.expandedBtn {
+  background-color: var(--surface);
+}
+
+.expandedContent {
+  background-color: color-mix(in srgb, var(--card) 50%, black);
+}
+
+.separator {
+  margin: 0;
+}
+
+.vehiclesSection {
+  padding: var(--spacing-4);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--primary);
+  font-family: var(--font-family-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vehicleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  padding: var(--spacing-2);
+}
+
+.vehicleHeader {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.5fr;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+}
+
+.vehicleRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.5fr;
+  gap: var(--spacing-4);
+  align-items: center;
+  padding: var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--card);
+}
+
+.vehicleRow:hover {
+  background-color: color-mix(in srgb, var(--card) 85%, white);
+}
+
+.vehicleInactive {
+  opacity: 0.5;
+}
+
+.vehicleName {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.fareInputWrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fareInput {
+  height: 2rem;
+  text-align: right;
+  font-family: var(--font-family-monospace);
+}
+
+.vehicleToggle {
+  display: flex;
+  justify-content: center;
+}
+
+.vehicleFooter {
+  margin-top: var(--spacing-3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    grid-template-columns: 1fr auto auto;
+    gap: var(--spacing-2);
+  }
+  
+  .colName {
+    grid-column: 1 / -1;
+  }
+  
+  .colSort {
+    display: none;
+  }
+  
+  .vehicleHeader {
+    display: none;
+  }
+  
+  .vehicleRow {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2);
+    border: 1px solid var(--border);
+  }
+  
+  .fareInputWrapper {
+    justify-content: flex-start;
+  }
+  
+  .vehicleToggle {
+    justify-content: flex-start;
+  }
+}
